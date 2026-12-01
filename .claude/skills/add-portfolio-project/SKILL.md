@@ -31,7 +31,7 @@ Know where things belong:
 | `src/data/portfolio.ts` | all portfolio content | almost always (the only file in most tasks) |
 | `src/data/types.ts` | data interfaces | only if the owner asks for a new field or project kind |
 | `src/data/site.ts` | UI copy: nav, headings, labels, `ui.kinds` | only for interface wording or a new `ProjectKind` |
-| `public/resume/Ezekiel-Bermudez-Resume.pdf` | downloadable resume (`profile.resumeUrl`) | when the owner gives a new resume PDF (replace the file, keep the name) |
+| `public/resume/Kiel-Bermudez-Resume.pdf` | downloadable resume (`profile.resumeUrl`) | when the owner gives a new resume PDF (replace the file, keep the name) |
 | `src/components/**` | rendering only | do not edit for content changes |
 
 Never put portfolio content in components or `site.ts`, and never put UI labels in `portfolio.ts`.
@@ -45,7 +45,7 @@ missing, ask rather than guess:
 2. **Tech Stack** -> `stack` (`frontend`, `backend`, `database`, `devops`, optional `hardware`)
 3. **Role mo at Main Features (role and features)** -> `role`, `responsibilities`, `featureGroups`
 4. **Timeline** -> `timeline`, and `status`
-5. **Results o numbers** -> `results` (the hero has no headline stats any more; numbers live on the projects)
+5. **Results o numbers** -> `results` (tag user/company counts with `counts` so the hero totals include them)
 
 Phrases like "parehas lang ng nasa HRIS" ("same as HRIS") mean: copy the referenced project's values,
 then apply only the stated differences (e.g. the School System uses the HRIS stack but with
@@ -125,9 +125,11 @@ Copy what `portfolio.ts` already does:
   add a skill the owner actually uses or lists. If a new project uses a technology missing from
   `skills`, point it out and ask whether to add it.
 - **Education**: `{ school, degree, coursework }`, coursework from the resume only.
-- **No headline stats**: the owner removed the hero's stat cards (Nov 2026) and `Profile` has no
-  `headlineStats` field. Do not re-add them unless the owner asks; strong numbers go in project `results`
-  (and, if the owner wants, in `profile.summary`).
+- **Hero totals are computed, never typed in**: the hero shows up to three totals that count up from 1
+  (Dec 2026, owner's request): users and companies sum the low end of every `results` entry tagged
+  `counts: 'users'` / `counts: 'companies'`, and features sum every `featureGroups` item
+  (`getHighlights` in `src/lib/portfolio.ts`). Tag a new result only when it is a count of people
+  (users) or of client companies; ask the owner if unsure. Do not add hand-written hero stats.
 - **profile.summary**: update only when the owner asks or a fact in it is now wrong (e.g. years of
   experience). It also feeds the page `<title>`/meta via `vite.config.ts`, so keep `name`, `title` and
   `location` accurate. `profile.location` is the country only (`'Philippines'`), at the owner's request
@@ -150,7 +152,7 @@ push unless the owner asks: every push to `main` deploys the site to GitHub Page
 (https://kiel24k.github.io/kiel-portfolio-2026/, via `.github/workflows/deploy.yml`).
 
 The live site is served from the sub-path `/kiel-portfolio-2026/`. Keep every path in `portfolio.ts`
-root-relative and base-agnostic (e.g. `resumeUrl: '/resume/Ezekiel-Bermudez-Resume.pdf'`, project pages
+root-relative and base-agnostic (e.g. `resumeUrl: '/resume/Kiel-Bermudez-Resume.pdf'`, project pages
 `/projects/<slug>`); never write `/kiel-portfolio-2026/` into the data. The build adds the sub-path, and it
 also writes `dist/projects/<slug>.html` for each project, so a new project's link works as soon as it deploys.
 

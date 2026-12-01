@@ -1,17 +1,18 @@
 import { ArrowDown, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router'
 import { Container } from '@/components/Container'
+import { HighlightStats } from '@/components/HighlightStats'
 import { ResumeButton } from '@/components/ResumeButton'
 import { Button } from '@/components/ui/button'
-import type { Profile } from '@/data/types'
+import type { Profile, Project } from '@/data/types'
 import { ui } from '@/data/site'
 import { telHref } from '@/lib/portfolio'
 import { homeSection } from '@/lib/routes'
 
 const contactButtonClass = 'h-auto min-h-9 max-w-full whitespace-normal break-all py-1.5 text-left'
 
-/** Who, role and location, the summary, then contact actions and a pointer to the projects. */
-export function Hero({ profile }: { profile: Profile }) {
+/** Who, role and location, the summary, contact actions and a pointer to the projects, then the totals. */
+export function Hero({ profile, projects }: { profile: Profile; projects: Project[] }) {
   return (
     <section aria-labelledby="hero-heading" className="pt-12 pb-16 md:pt-24 md:pb-24">
       <Container>
@@ -20,15 +21,9 @@ export function Hero({ profile }: { profile: Profile }) {
             {profile.name}
           </h1>
           <p className="mt-3 text-xl font-medium text-primary sm:text-2xl">{profile.title}</p>
-          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin aria-hidden="true" className="size-4" />
-              {profile.location}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {ui.hero.goesBy} “{profile.preferredName}”
-            </span>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+            <MapPin aria-hidden="true" className="size-4" />
+            {profile.location}
           </p>
         </div>
 
@@ -65,6 +60,8 @@ export function Hero({ profile }: { profile: Profile }) {
             </Link>
           </Button>
         </div>
+
+        <HighlightStats projects={projects} className="mt-10 sm:mt-12" />
       </Container>
     </section>
   )

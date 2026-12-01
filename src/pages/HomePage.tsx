@@ -23,7 +23,7 @@ export function HomePage() {
 
   return (
     <>
-      <Hero profile={profile} />
+      <Hero profile={profile} projects={projects} />
       <ProjectsSection projects={projects} />
       <SkillsSection skills={skills} />
       <EducationSection education={education} />

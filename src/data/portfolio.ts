@@ -11,13 +11,12 @@ const nodeStack: TechStack = {
 
 export const portfolio: Portfolio = {
   profile: {
-    name: 'Ezekiel A. Bermudez',
-    preferredName: 'Kiel',
+    name: 'Kiel Bermudez',
     title: 'Full Stack Developer',
     location: 'Philippines',
     email: 'kielbermudez200104@gmail.com',
     phone: '+63 949 720 2512',
-    resumeUrl: '/resume/Ezekiel-Bermudez-Resume.pdf',
+    resumeUrl: '/resume/Kiel-Bermudez-Resume.pdf',
     summary:
       'Full Stack Developer with 5+ years of experience, from academic projects to today, building production systems for organizations, schools and small businesses through freelance and client work. I own projects end to end: frontend, backend, database design, server deployment, automated backups and testing.',
   },
@@ -115,8 +114,8 @@ export const portfolio: Portfolio = {
         'Testing',
       ],
       results: [
-        { value: '64–70', label: 'companies' },
-        { value: '350–450', label: 'employees' },
+        { value: '64–70', label: 'companies', counts: 'companies' },
+        { value: '350–450', label: 'employees', counts: 'users' },
       ],
       stack: {
         frontend: ['React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'TanStack', 'WebSocket'],
@@ -514,7 +513,7 @@ export const portfolio: Portfolio = {
         'System backups',
         'Testing',
       ],
-      results: [{ value: '500+', label: 'students & teachers expected (est. minimum)' }],
+      results: [{ value: '500+', label: 'students & teachers expected (est. minimum)', counts: 'users' }],
       stack: nodeStack,
       featureGroups: [
         {

@@ -1,6 +1,6 @@
 # kiel-portfolio
 
-Personal portfolio of Ezekiel "Kiel" A. Bermudez, Full Stack Developer.
+Personal portfolio of Kiel Bermudez, Full Stack Developer.
 
 Stack: Vite, React, TypeScript, React Router v7 (`react-router`), Tailwind CSS v4 (`@tailwindcss/vite`), shadcn/ui (radix-nova style, neutral base colour), lucide-react, self-hosted Geist Variable font.
 
@@ -32,7 +32,7 @@ Paths below are relative to the site root (`/kiel-portfolio-2026/` on GitHub Pag
 - `src/components/Reveal.tsx`, `src/hooks/useReveal.ts` - one-time scroll fade-in (off under reduced motion and in print)
 - `src/components/ui/` - shadcn/ui primitives. `npx shadcn@latest add <name>` fails inside this folder (tslib);
   run it from another folder with `-c "<path to this project folder>"`.
-- `public/resume/Ezekiel-Bermudez-Resume.pdf` - downloadable resume
+- `public/resume/Kiel-Bermudez-Resume.pdf` - downloadable resume
 
 ## Deploying (GitHub Pages)
 

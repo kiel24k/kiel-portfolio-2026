@@ -1,4 +1,4 @@
-import type { Project, TechStack } from '@/data/types'
+import type { Project, Stat, TechStack } from '@/data/types'
 import { joinBase } from '@/lib/base'
 
 export const stackGroupKeys = ['frontend', 'backend', 'database', 'devops', 'hardware'] as const
@@ -29,6 +29,45 @@ export function getKeyStack(stack: TechStack): string[] {
 
 export function countFeatures(project: Project): number {
   return project.featureGroups.reduce((total, group) => total + group.items.length, 0)
+}
+
+/** The low end of a stat value: "350–450" -> 350, "500+" -> 500, "1,200" -> 1200; 0 when it has no number. */
+export function statMinimum(value: string): number {
+  const match = value.match(/\d[\d,]*/)
+  return match ? Number(match[0].replace(/,/g, '')) : 0
+}
+
+export type HighlightKey = 'users' | 'companies' | 'features'
+
+export interface Highlight {
+  key: HighlightKey
+  value: number
+  /** "+" when the total is a minimum (summed from ranges or estimates). */
+  suffix: string
+}
+
+/**
+ * Home page totals, computed from the project data: users and companies add up the low end of every
+ * result tagged with `counts`, and features add up every listed feature. Totals of 0 are left out.
+ */
+export function getHighlights(projects: Project[]): Highlight[] {
+  const results = projects.flatMap((project) => project.results)
+  /** Sum of the tagged stats' low ends; "+" only when one of them is a range or a minimum. */
+  const sumTagged = (key: NonNullable<Stat['counts']>): Highlight => {
+    const tagged = results.filter((stat) => stat.counts === key)
+    return {
+      key,
+      value: tagged.reduce((total, stat) => total + statMinimum(stat.value), 0),
+      suffix: tagged.some((stat) => /[–-]|\+/.test(stat.value)) ? '+' : '',
+    }
+  }
+
+  const highlights: Highlight[] = [
+    sumTagged('users'),
+    sumTagged('companies'),
+    { key: 'features', value: projects.reduce((total, project) => total + countFeatures(project), 0), suffix: '' },
+  ]
+  return highlights.filter((highlight) => highlight.value > 0)
 }
 
 export function telHref(phone: string): string {

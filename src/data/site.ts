@@ -51,14 +51,23 @@ export const ui = {
     themeToDark: 'Switch to dark theme',
   },
   hero: {
-    goesBy: 'Goes by',
     contactLabel: 'Contact options',
     viewProjects: 'See projects',
     emailAria: (email: string) => `Email ${email}`,
     phoneAria: (phone: string) => `Call ${phone}`,
   },
+  highlights: {
+    label: 'Highlights',
+    labels: {
+      users: 'Users on systems I built',
+      companies: 'Companies using my systems',
+      features: 'Features built across projects',
+    },
+    note: 'Computed from the projects below, using the low end of each range. Users include an estimated 500+ at the school system; features count every item listed on the project pages.',
+  },
   demoNotice: {
     title: 'About live demos',
+    closeLabel: 'Close notice',
     body: "Some of these systems run in production for real clients, and others aren't publicly deployed yet, so I can't share public links or access. I'm happy to walk you through them in a live demo on my local machine (localhost).",
     /** Compact notice on a project page. The reason there is no public link depends on the project's kind. */
     project: {

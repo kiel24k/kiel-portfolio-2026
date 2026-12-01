@@ -16,16 +16,10 @@ export interface PageMeta {
   resumeUrl: string
 }
 
-/** "Ezekiel A. Bermudez" + "Kiel" -> 'Ezekiel "Kiel" A. Bermudez'. */
-function nameWithNickname(name: string, preferredName: string): string {
-  const [first, ...rest] = name.split(/\s+/)
-  return [first, `"${preferredName}"`, ...rest].join(' ')
-}
-
 export function buildPageMeta(profile: Profile): PageMeta {
   return {
     title: meta.title(getWordmark(profile.name), profile.title),
-    description: meta.description(nameWithNickname(profile.name, profile.preferredName), profile.title, profile.location),
+    description: meta.description(profile.name, profile.title, profile.location),
     socialDescription: meta.socialDescription(profile.title, profile.location),
     author: profile.name,
     noscriptHeading: meta.noscriptHeading(profile.name, profile.title),

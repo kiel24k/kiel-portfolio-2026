@@ -1,4 +1,5 @@
-export interface Stat { value: string; label: string }
+/** `counts` tags a stat for the home page totals (its low end is summed, e.g. "350–450" -> 350). */
+export interface Stat { value: string; label: string; counts?: 'users' | 'companies' }
 export interface FeatureGroup { title: string; items: string[] }
 export interface TechStack { frontend: string[]; backend: string[]; database: string[]; devops: string[]; hardware?: string[] }
 export type ProjectKind = 'Client / Production' | 'Personal' | 'Academic'
@@ -22,7 +23,7 @@ export interface Project {
 export interface SkillGroup { category: string; items: string[] }
 export interface Education { school: string; degree: string; coursework: string[] }
 export interface Profile {
-  name: string; preferredName: string; title: string; location: string
+  name: string; title: string; location: string
   email: string; phone: string; resumeUrl: string
   summary: string
 }
